@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "schemaMigrationId": 3,
+  "exportedAt": "2026-12-23T02:11:23.084Z",
+  "files": {
+    "snapshots": {
+      "name": "snapshots.csv",
+      "sha256": "7026fdb47485a1c9559f26b512586108a501cd8bce15e059a125ae055c591196",
+      "rowCount": 0
+    },
+    "ledger": {
+      "name": "ledger.csv",
+      "sha256": "6a598ea089de92963bf2e7d2a2f2b12700fb32ebed90df45318859d3f377cca2",
+      "rowCount": 0
+    }
+  },
+  "counts": {
+    "snapshots": 0,
+    "positions": 0,
+    "ledgerEntries": 0
+  }
+}

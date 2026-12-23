@@ -1,0 +1,37 @@
+{
+  "name": "web-tools-everything",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,green \"npm run dev -w @ayf/api\" \"npm run dev -w @ayf/web\"",
+    "build": "npm run typecheck && npm run build -w @ayf/web",
+    "start": "npm run start -w @ayf/api",
+    "service:start": "bash scripts/service.sh start",
+    "service:stop": "bash scripts/service.sh stop",
+    "service:restart": "bash scripts/service.sh restart",
+    "service:status": "bash scripts/service.sh status",
+    "service:logs": "bash scripts/service.sh logs",
+    "service:logs:recent": "bash scripts/service.sh logs --no-follow",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test && npm run build",
+    "data:export": "tsx scripts/brokerage-data.ts export",
+    "data:verify": "tsx scripts/brokerage-data.ts verify",
+    "data:restore": "tsx scripts/brokerage-data.ts restore",
+    "hooks:install": "node scripts/install-git-hooks.mjs",
+    "prepare": "npm run hooks:install"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "concurrently": "9.2.4",
+    "tsx": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}

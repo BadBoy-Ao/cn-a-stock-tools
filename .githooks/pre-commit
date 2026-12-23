@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+
+npm run data:export -- --if-present
+npm run data:verify
+git add -- backups/brokerage/snapshots.csv backups/brokerage/ledger.csv backups/brokerage/manifest.json

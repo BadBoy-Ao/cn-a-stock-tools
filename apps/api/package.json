@@ -1,0 +1,19 @@
+{
+  "name": "@ayf/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "NODE_ENV=production tsx src/index.ts"
+  },
+  "dependencies": {
+    "@ayf/domain": "1.0.0",
+    "@ayf/platform": "1.0.0",
+    "@fastify/multipart": "latest",
+    "@fastify/secure-session": "latest",
+    "@fastify/static": "latest",
+    "dotenv": "latest",
+    "fastify": "latest"
+  }
+}
